@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "De Bruijn–Erdős–Turán moments from the Saffari–Vaughan bound (Erdős Problem 950, conditional)"
+  description: >-
+    Let f(n) = ∑_{p<n} 1/(n − p), where p runs over primes. De Bruijn, Erdős
+    and Turán stated without proof that ∑_{n<x} f(n) ~ x and
+    ∑_{n<x} f(n)² ~ x; this is formal-conjectures'
+    Erdos950.erdos_950.variants.debruijn_erdos_turan. This entry proves a
+    conditional theorem: the Saffari–Vaughan mean-square bound for primes in
+    short intervals, ∫_0^X (ψ(x+H) − ψ(x) − H)² dx ≤ C·H·X·(1 + log(X/H))²
+    for 1 ≤ H ≤ X, implies both asymptotics. The bound is an explicit
+    hypothesis. It is a theorem under the Riemann hypothesis, but that step
+    is not formalized here, so the asymptotics themselves are not proved.
+    Method: summation by parts in the window length on dyadic blocks, the
+    hypothesis and Cauchy–Schwarz for long windows, and a trivial bound with
+    Chebyshev's estimate for short ones, giving ∑_{n<x} (f(n) − 1)² = o(x).
+    As far as we know, this is the first Lean proof of this deduction. The
+    open questions of Erdős Problem 950 are not addressed.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11N37"]
+
+sources:
+  - title: "Erdős Problem #950"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Terence Tao"
+        role: "forum comment of 25 August 2025 on the second asymptotic"
+    id: "https://www.erdosproblems.com/950"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/forum/thread/950"
+    relationship: formalizes
+    note: >-
+      The page defines f(n) and records the statement of de Bruijn, Erdős and
+      Turán that both averages tend to 1. In the forum thread Tao remarks
+      that the second asymptotic seems to require the prime number theorem in
+      almost all short intervals, available under the density hypothesis or
+      the Riemann hypothesis. This entry formalizes the two asymptotics
+      conditionally on a mean-square bound of that kind. The three open
+      questions of the problem are not addressed.
+    author_endorsement: not-contacted
+  - title: "On the fractional parts of x/n and related sequences. II"
+    authors:
+      - "B. Saffari"
+      - "R. C. Vaughan"
+    id: "https://doi.org/10.5802/aif.649"
+    type: paper
+    location: "Ann. Inst. Fourier 27 (1977), no. 2, 1–30, Lemma 7"
+    relationship: background
+    note: >-
+      Source of the hypothesis SaffariVaughan, a theorem under the Riemann
+      hypothesis. The statement was taken from Gorodetsky's quotation of
+      Lemma 7 (next source). The 1977 paper itself was not read. The bound is
+      assumed here, not proved.
+    author_endorsement: not-contacted
+  - title: "The variance of integers without small prime factors in short intervals"
+    authors:
+      - "Ofir Gorodetsky"
+    id: "https://arxiv.org/abs/2111.00853"
+    type: paper
+    location: "Math. Z. 308 (2024), no. 4, Paper No. 59"
+    relationship: background
+    note: >-
+      Quotes the Saffari–Vaughan bound in the form used here,
+      (1/X) ∫_0^X (∑_{x<n≤x+H} Λ(n) − H)² dx ≪ H (1 + log(X/H))² for
+      1 ≤ H ≤ X under the Riemann hypothesis. The Lean hypothesis is this
+      bound multiplied by X, with ψ(x+H) − ψ(x) for the sum of Λ.
+    author_endorsement: not-contacted
+  - title: "The de Bruijn–Erdős–Turán second moment (Erdős Problem #950) under the Riemann hypothesis"
+    authors:
+      - "Tuna Ovul"
+    id: "https://github.com/tunaovul/erdos950-second-moment-rh"
+    type: "informal note"
+    location: "https://github.com/tunaovul/erdos950-second-moment-rh"
+    relationship: formalizes
+    note: >-
+      The same deduction in ordinary mathematical language, with explicit
+      error terms under the Riemann hypothesis. AI-assisted; no human expert
+      has checked it. The Lean proof follows its outline, with a cutoff that
+      does not grow with N and without the prime number theorem, and proves
+      only the asymptotics.
+    author_endorsement: participated
+  - title: "Problems and results on combinatorial number theory. III"
+    authors:
+      - "P. Erdős"
+    type: paper
+    location: "Number Theory Day (Rockefeller Univ., New York, 1976), Lecture Notes in Math. 626 (1977), 43–72"
+    relationship: background
+    note: >-
+      Reports the two asymptotics of de Bruijn, Erdős and Turán, as cited by
+      formal-conjectures ([Er77c]). The paper itself was not read.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/950.lean"
+    relationship: builds-on
+    note: >-
+      Erdos950.f and the conclusion (the statement of
+      erdos_950.variants.debruijn_erdos_turan) are copied verbatim from this
+      file, which is unchanged on main (checked 2026-12-18). The hypothesis
+      is added here, so this entry does not prove the formal-conjectures
+      statement. Issue 9191 reports a gap in the proof cited by that file,
+      and the review of pull request 9374 asked for the deduction from the
+      Riemann hypothesis.
+  - id: "https://github.com/williamcao9854-cell/erdos950-short-interval-barrier"
+    relationship: independent
+    note: >-
+      Proves a converse: given the prime number theorem and a sieve upper
+      bound, the second asymptotic implies the prime number theorem in almost
+      all intervals of length N^θ for every θ in (0, 1). No code from it is
+      used here.
+  - id: "https://github.com/tunaovul/erdos950-moments-lean"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1, importing Erdos950.f from
+      formal-conjectures at commit 54914c8e. This entry is its port to Lean
+      v4.35.0 and Mathlib alone; apart from module headers, imports and the
+      copy of Erdos950.f the text is unchanged.
+
+status:
+  scope: >-
+    Formalizes: SaffariVaughan → (∑_{n<x} f n ~ x) ∧ (∑_{n<x} (f n)² ~ x) as
+    x → ∞ in ℕ, with formal-conjectures' f. SaffariVaughan is an explicit
+    hypothesis and is not proved; its proof from the Riemann hypothesis is
+    not formalized here. The open questions of Erdős Problem 950 are not
+    addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proof written in a research harness with a locked statement,
+        kernel-checked verification and standard axioms only. The agent was
+        given the statement and a one-page plan of the argument in the
+        informal note. It reached a complete proof of about 1,000 lines in
+        about 55 minutes and 18 compile cycles. A second attempt, given only
+        the statement, was stopped when this one succeeded; nothing from it
+        is used here.
+      cost:
+        wall_time: "about 55 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statement and a one-page proof plan.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Search for existing Lean proofs, drafting of the statement for the
+        human's approval, port of the proof to this Palomar layout (Lean
+        v4.35.0, Mathlib v4.35.0, module system, Mathlib-only Challenge) and
+        documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The human maintainer chose the target and
+    approved the formal statement before any proving, after seeing it with
+    an English paraphrase and its edge cases. AI agents (Claude models)
+    wrote the informal note and the proof, and the Lean kernel checked the
+    proof.
+
+fidelity:
+  divergences: >-
+    The conclusion and Erdos950.f are formal-conjectures' text verbatim. The
+    hypothesis SaffariVaughan is an addition: the formal-conjectures
+    statement has none. It is the bound quoted by Gorodetsky, multiplied by
+    X, with ψ(x+H) − ψ(x) (Mathlib's Chebyshev.psi) for the sum of Λ over
+    (x, x+H], Mathlib's interval integral, and one constant C for all real
+    X, H with 1 ≤ H ≤ X. It is stated as a bound on the integral, without
+    naming the Riemann hypothesis. The definitions have no proof fields, so
+    they elaborate to the same terms in Challenge.lean and in
+    Erdos950Moments/Statement.lean. f 0 = f 1 = f 2 = 0 and f 3 = 1; ψ x = 0
+    for x < 1. The first asymptotic also follows from the prime number
+    theorem without the hypothesis.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The statement was
+    approved by the human maintainer before proving. The informal note was
+    reviewed by a separate AI session, not by a human expert.
+
+alignment:
+  namespace: "Erdos950Moments"
+  statements:
+    - source: "The Saffari–Vaughan bound implies ∑_{n<x} f(n) ~ x and ∑_{n<x} f(n)² ~ x"
+      lean: "Erdos950Moments.debruijn_erdos_turan_of_saffariVaughan"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        (hSV : SaffariVaughan) : (fun x : ℕ ↦ ∑ n ∈ Finset.range x, f n)
+        ~[atTop] (fun x : ℕ ↦ (x : ℝ)) ∧ (fun x : ℕ ↦ ∑ n ∈ Finset.range x,
+        (f n) ^ 2) ~[atTop] (fun x : ℕ ↦ (x : ℝ)). The conclusion is
+        formal-conjectures' statement verbatim; the hypothesis is not proved.
+
+acknowledgements: >-
+  Mathlib. N. G. de Bruijn, P. Erdős and P. Turán for the asymptotics;
+  B. Saffari and R. C. Vaughan for the mean-square bound; O. Gorodetsky for
+  the form of it used here and for the first attempt at a proof of the second
+  asymptotic (mathoverflow.net/a/508499); T. Tao for identifying the input;
+  the author of formal-conjectures issue 9191 (williamcao9854-cell) and the
+  reviewer of pull request 9374 (bocowgill) for asking for the deduction. The
+  definition of f and the conclusion are from google-deepmind/formal-conjectures
+  (Apache-2.0, copyright The Formal Conjectures Authors).
