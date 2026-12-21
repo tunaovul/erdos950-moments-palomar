@@ -150,7 +150,7 @@ proving. See `formalization.yaml` for details.
 
 - P. Erdős, *Problems and results on combinatorial number theory. III*, Number Theory Day (Proc.
   Conf., Rockefeller Univ., New York, 1976), Lecture Notes in Math. 626 (1977), 43–72.
-- B. Saffari and R. C. Vaughan, *On the fractional parts of $x/n$ and related sequences. II*, Ann.
+- B. Saffari and R. C. Vaughan, On the fractional parts of $x/n$ and related sequences. II, Ann.
   Inst. Fourier 27 (1977), 1–30.
 - O. Gorodetsky, *The variance of integers without small prime factors in short intervals*,
   [arXiv:2111.00853](https://arxiv.org/abs/2111.00853), Math. Z. 308 (2024), Paper No. 59.
