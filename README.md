@@ -17,7 +17,7 @@ are formal-conjectures' `Erdos950.erdos_950.variants.debruijn_erdos_turan`.
 theorem under the Riemann hypothesis (RH), but that step is not formalized here. So this entry
 proves an implication. It does not prove the two asymptotics themselves, and it does not settle the
 formal-conjectures statement. [Erdős problem #950](https://www.erdosproblems.com/950) itself
-($\liminf f = 1$, $\limsup f = \infty$, $f(n) = o(\log\log n)$) is open and is not addressed.
+($`\liminf f = 1`$, $`\limsup f = \infty`$, $`f(n) = o(\log\log n)`$) is open and is not addressed.
 
 Submissions go through the form at https://submit.palomar-registry.org/.
 
